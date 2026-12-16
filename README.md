@@ -16,3 +16,62 @@ El proyecto utiliza TypeScript (TSX), `@emotion/react` y `@emotion/styled`. Los 
 
 ## Adaptación a TypeScript
 La guía PDF sigue siendo válida: `App.jsx` pasa a `App.tsx` y `main.jsx` a `main.tsx`. Conserva los tipos al modificar las funciones. Para el reto de referencias, utiliza `useRef<HTMLInputElement>(null)` y `useRef<ReturnType<typeof setTimeout> | null>(null)`; comprueba que el identificador no sea null antes de cancelar. Ejecuta `npm run typecheck` para revisar tipos y `npm run build` para generar la compilación.
+
+
+Laboratorio React
+
+Productos: 1200
+Total catálogo: 544.500€
+Último calculo (no tiempo de render): 2221.50 ms
+
+Render App: 1
+Cálculo de catálogo: 1
+Catálogo: 2220.889892578125 ms
+Render Summary: 1
+Render ProductList: 1
+[Profiler] Summary | mount | 2.40 ms
+[Profiler] ProductList | mount | 12.50 ms
+
+Render App: 2
+Cálculo de catálogo: 2
+Catálogo: 2003.49609375 ms
+Render Summary: 2
+Render ProductList: 2
+[Profiler] Summary | update | 0.80 ms
+[Profiler] ProductList | update | 9.30 ms
+
+Render App: 3
+Cálculo de catálogo: 3
+Catálogo: 1928.860107421875 ms
+Render Summary: 3
+Render ProductList: 3
+[Profiler] Summary | update | 1.00 ms
+[Profiler] ProductList | update | 10.00 ms
+
+Render App: 4
+Cálculo de catálogo: 4
+Catálogo: 1898.173095703125 ms
+Render Summary: 4
+Render ProductList: 4
+[Profiler] Summary | update | 0.90 ms
+[Profiler] ProductList | update | 10.60 ms
+
+Render App: 5
+Cálculo de catálogo: 5
+Catálogo: 1936.263916015625 ms
+Render Summary: 5
+Render ProductList: 5
+[Profiler] Summary | update | 1.00 ms
+[Profiler] ProductList | update | 8.30 ms
+
+Render App: 6
+Cálculo de catálogo: 6
+Catálogo: 1954.94287109375 ms
+Render Summary: 6
+Render ProductList: 6
+[Profiler] Summary | update | 1.30 ms
+[Profiler] ProductList | update | 11.90 ms
+
+Último cálculo (no tiempo de render): 1955.20 ms
+Equipo: Acer (Intel celeron)
+Navegador: Chrome
