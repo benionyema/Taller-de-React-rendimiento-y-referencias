@@ -1,4 +1,4 @@
-import { useState, useEffect, Profiler, memo, useMemo } from 'react';
+import { useState, useEffect, Profiler, memo, useMemo, useCallback } from 'react';
 import type { ProfilerOnRenderCallback } from 'react';
 import { Global } from '@emotion/react';
 import { globalStyles, Layout, Header, Section, Controls, Stats, Button, Select, Input, ProductRow } from './styles';
@@ -103,8 +103,7 @@ export default function App() {
   }, [clock]);
   console.count('Render App');
   const result = useMemo(() => calculate(PRODUCTS, category), [category]);
-  const add = (id: number) => setCart(previous => [...previous, id]);
-
+  const add = useCallback((id: number) => setCart(previous => [...previous, id]), []);
   return <Layout>
     <Global styles={globalStyles} />
 

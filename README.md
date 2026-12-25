@@ -183,3 +183,16 @@ Dependencias definitivas: [category]. Es el único valor reactivo que usa el cá
 
 Q8 =>
 Con useMemo, items mantiene la referencia del resultado memorizado. Pero onAdd recibe add, que se declara dentro de App y se crea de nuevo en cada render. memo compara onAdd con Object.is, ve una función distinta y vuelve a ejecutar ProductList. En la Tabla A, fase + useMemo: ProductList 5.
+------------------------------
+Laboratorio React: Prueba 4, useCallback: conservar una función
+
+Q9 =>
+useCallback conserva la referencia de una función mientras sus dependencias no cambien. No ejecuta la función ni memoriza su resultado. Las dependencias de add son [] porque usa setCart(previous => [...previous, id]): React le da el estado anterior, así que no lee cart directamente. id es un parámetro de la llamada y setCart tiene una referencia estable. Con useCallback, ProductList pasó de 5 a 0 ejecuciones tras los cinco clics.
+
+Q10 =>
+Experimento A (items={[...result.items]}): calculate siguió en 0, pero ProductList subió a 5. El spread crea un array nuevo en cada render, y memo lo ve como una prop distinta aunque el contenido sea el mismo.
+Experimento B (sin memo): calculate 0 y ProductList 5. Sin memo, React ejecuta el hijo siempre que se ejecuta el padre, aunque las props sean estables.
+Conclusión: para que ProductList se omita hacen falta las tres piezas a la vez: memo en el hijo, useMemo para items y useCallback para onAdd.
+
+Q11 =>
+useCallback tiene un coste: guarda la función en memoria y compara dependencias en cada render. Solo compensa si la función se pasa a un hijo con memo o es dependencia de otro hook. Aplicarlo a todas las funciones añade código y complejidad sin ningún beneficio, y puede ocultar errores de dependencias.
