@@ -196,3 +196,10 @@ Conclusión: para que ProductList se omita hacen falta las tres piezas a la vez:
 
 Q11 =>
 useCallback tiene un coste: guarda la función en memoria y compara dependencias en cada render. Solo compensa si la función se pasa a un hijo con memo o es dependencia de otro hook. Aplicarlo a todas las funciones añade código y complejidad sin ningún beneficio, y puede ocultar errores de dependencias.
+
+Q16 =>
+Inicial → memo: Summary pasó de 5 a 0 ejecuciones, porque su única prop, category, no cambia. ProductList siguió en 5 porque items y onAdd cambian de referencia. calculate siguió en 5 y tardando ~1,9 s, porque memo no evita que App calcule.
+memo → + useMemo: calculate pasó de 5 a 0 y desaparecieron los tiempos tras los clics, porque useMemo reutiliza el resultado mientras category no cambie.
++ useMemo → + useCallback: ProductList pasó de 5 a 0, porque add mantiene su referencia y items ya era estable.
+Coste inicial que permanece: la primera carga siempre calcula (~2,2-2,4 s) y App se ejecuta 5 veces en todas las fases (el estado seconds sigue cambiando).
+Desviaciones: la carga inicial de la fase + useCallback fue de 3994 ms, casi el doble que en las otras. Con el mismo código y el mismo límite de iteraciones, lo atribuyo a la carga del equipo en ese momento y no a la optimización. También hubo carga inicial de 4503 ms en una prueba previa y clics de ~3000 ms en otra.
